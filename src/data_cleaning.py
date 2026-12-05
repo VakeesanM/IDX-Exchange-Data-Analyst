@@ -107,4 +107,11 @@ def geo_consistency_checks(df):
     print(f"Dropped {df['drop_flag'].sum()} rows with invalid dates ")
     return df.loc[~df['drop_flag']].drop(columns=flags + ['drop_flag'])
     
-
+def data_cleaning(df, type=False): # Type here refers to sold or listing. Sold is True, Listing is False
+    df = drop_cols(df)
+    df = convert_cols_to_time(df)
+    df = drop_invalid_values(df)
+    if type:
+        df = date_consistency_checks(df)
+    df = geo_consistency_checks(df)
+    return df
